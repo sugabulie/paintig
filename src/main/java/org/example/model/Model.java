@@ -42,6 +42,8 @@ public void setDrawableShape(MyShape drawableShape) {
     }
 
     public void moveShape(MyShape movingShape, double dx, double dy) {
-
+        movingShape.translate(dx,dy);
+        this.setChanged();
+        this.notifyObservers();
     }
 }

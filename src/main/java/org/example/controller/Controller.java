@@ -3,6 +3,7 @@ package org.example.controller;
 import lombok.Getter;
 import org.example.controller.action.Action;
 import org.example.controller.action.ActionDraw;
+import org.example.controller.action.ActionMove;
 import org.example.model.Factory.ShapeFactory;
 import org.example.model.Model;
 import org.example.model.MyShape;
@@ -73,6 +74,6 @@ public class Controller {
         action= new ActionDraw(model);
     }
 
-    public void switchActionMove() {action=new ActionDraw(model);
+    public void switchActionMove() {action=new ActionMove(model);
     }
 }

@@ -1,12 +1,13 @@
 package org.example.view.menu;
 
+import lombok.AllArgsConstructor;
 import org.example.model.Factory.ShapeState;
 import org.example.model.Model;
 
 import javax.swing.*;
 import java.awt.*;
 
-
+@AllArgsConstructor
 public class SwitchColor implements  AppCommand {
     private ShapeState shapeState;
     private boolean useDefault;

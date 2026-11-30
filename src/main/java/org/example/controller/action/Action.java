@@ -8,6 +8,7 @@ public abstract class Action {
     protected Point2D releasedPoint;
 
     public abstract void mousePressed(Point point);
+
     public abstract void mouseDragged(Point point);
 
 }

@@ -24,6 +24,7 @@ public class MenuCreator {
     private JRadioButtonMenuItem fillItem;
     private JRadioButtonMenuItem noFillItem;
     private Model model;
+    private JRadioButtonMenuItem rgbItem;
 
     private MenuCreator(Controller controller){
         this.controller=controller;
@@ -75,11 +76,11 @@ public class MenuCreator {
         ImageIcon moveIco=loadIcon("move_16x16.png");
         ImageIcon noFillIco=loadIcon("no_fill_16x16.png");
         ImageIcon rectangularIco=loadIcon("rectangular_16x16.png");
-        ImageIcon redoIco=loadIcon("redo_16x16.png");
-        ImageIcon undoIco=loadIcon("undo_16x16.png");
+        //ImageIcon redoIco=loadIcon("redo_16x16.png");
+        //ImageIcon undoIco=loadIcon("undo_16x16.png");
         AppCommand fillCommand = new SwitchFill( true, shapeState,fillItem,noFillItem);
         AppCommand noFillCommand=new SwitchFill(false,shapeState,fillItem,noFillItem);
-        AppCommand colorCommand=new SwitchColor();
+        AppCommand colorCommand=new SwitchColor(shapeState,false,Color.BLACK,rgbItem);
         menuItems.add(new CommandActionListener("двигать", moveIco, new AppCommand() {
             @Override
             public void execute() {
@@ -132,7 +133,7 @@ public class MenuCreator {
         redItem.addActionListener(action ->shapeState.setColor(Color.RED));
         JRadioButtonMenuItem blueItem=new JRadioButtonMenuItem("Синий");
         blueItem.addActionListener(action ->shapeState.setColor(Color.BLUE));
-        JRadioButtonMenuItem rgbItem=new JRadioButtonMenuItem("Выбор цвета");
+        rgbItem=new JRadioButtonMenuItem("Выбор цвета");
         rgbItem.addActionListener(action ->shapeState.setColor(JColorChooser.showDialog(null,"Выбор цвета",Color.BLACK)));
         colorMenu.add(rgbItem);
         group.add(rgbItem);

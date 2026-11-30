@@ -10,7 +10,6 @@ import java.awt.geom.Point2D;
 public class ActionDraw extends Action {
 
     private Point firstPoint;
-    private Point secondPoint;
 
     public ActionDraw(Model model) {
         this.model = model;
@@ -18,18 +17,18 @@ public class ActionDraw extends Action {
     }
 
     private final Model model;
-    private ShapeFactory shapeFactory;
+    private final ShapeFactory shapeFactory;
 
     @Override
     public void mousePressed(Point point) {
         firstPoint = point;
-        MyShape shape =shapeFactory.createShape();
+        MyShape shape = shapeFactory.createShape();
         model.addShape(shape);
     }
 
     @Override
     public void mouseDragged(Point point) {
-        secondPoint = point;
-        model.changeShape(firstPoint, secondPoint);
+        model.changeShape(firstPoint, point);
     }
+
 }

@@ -2,11 +2,10 @@ package org.example.controller.action;
 
 import org.example.model.Model;
 import org.example.model.MyShape;
-import org.example.view.menu.AppCommand;
 
 import java.awt.*;
 
-public class ActionMove implements AppAction, AppCommand {
+public class ActionMove extends Action {
     private final Model model;
     private MyShape movingShape;
     private Point lastPoint;
@@ -15,24 +14,19 @@ public class ActionMove implements AppAction, AppCommand {
         this.model = model;
     }
 
-    @Override
+@Override
     public void mousePressed(Point point) {
         movingShape = model.findShape(point);
         lastPoint = point;
     }
-
-    @Override
+@Override
     public void mouseDragged(Point point) {
+
         if (movingShape != null && lastPoint != null) {
             double dx = point.getX() - lastPoint.getX();
             double dy = point.getY() - lastPoint.getY();
             model.moveShape(movingShape, dx, dy);
             lastPoint = point;
         }
-    }
-
-    @Override
-    public void execute() {
-
     }
 }
