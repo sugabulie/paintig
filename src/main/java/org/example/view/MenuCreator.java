@@ -76,11 +76,23 @@ public class MenuCreator {
         ImageIcon moveIco=loadIcon("move_16x16.png");
         ImageIcon noFillIco=loadIcon("no_fill_16x16.png");
         ImageIcon rectangularIco=loadIcon("rectangular_16x16.png");
-        //ImageIcon redoIco=loadIcon("redo_16x16.png");
-        //ImageIcon undoIco=loadIcon("undo_16x16.png");
+        ImageIcon redoIco=loadIcon("redo_16x16.png");
+        ImageIcon undoIco=loadIcon("undo_16x16.png");
         AppCommand fillCommand = new SwitchFill( true, shapeState,fillItem,noFillItem);
         AppCommand noFillCommand=new SwitchFill(false,shapeState,fillItem,noFillItem);
         AppCommand colorCommand=new SwitchColor(shapeState,false,Color.BLACK,rgbItem);
+        menuItems.add(new CommandActionListener("undo", undoIco, new AppCommand() {
+            @Override
+            public void execute() {
+                controller.
+            }
+        }));
+        menuItems.add(new CommandActionListener("redo", redoIco, new AppCommand() {
+            @Override
+            public void execute() {
+
+            }
+        }));
         menuItems.add(new CommandActionListener("двигать", moveIco, new AppCommand() {
             @Override
             public void execute() {
@@ -103,10 +115,14 @@ public class MenuCreator {
     private JMenu createActionMenu() {
         ButtonGroup group=new ButtonGroup();
         JMenu actionMenu=new JMenu("Действие");
+        JRadioButtonMenuItem moveItem=new JRadioButtonMenuItem("Двигать", true);
         JRadioButtonMenuItem drawItem=new JRadioButtonMenuItem("Рисовать",true);
         drawItem.addActionListener(action ->controller.switchActionDraw());
+        moveItem.addActionListener(action->controller.switchActionMove());
         actionMenu.add(drawItem);
         group.add(drawItem);
+        actionMenu.add(moveItem);
+        group.add(moveItem);
         return actionMenu;
     }
 
@@ -150,9 +166,9 @@ public class MenuCreator {
         ButtonGroup group =new ButtonGroup();
         JMenu shapeMenu=new JMenu("Фигура");
 
-        JRadioButtonMenuItem squareItem=new JRadioButtonMenuItem("Прямоугольник",true);
+        JRadioButtonMenuItem squareItem=new JRadioButtonMenuItem("Прямоугольни",true);
         squareItem.addActionListener(action ->shapeState.setShapeType(ShapeType.RECTANGULAR_SHAPE));
-        JRadioButtonMenuItem ellipsItem=new JRadioButtonMenuItem("кружок",true);
+        JRadioButtonMenuItem ellipsItem=new JRadioButtonMenuItem("кругли",true);
         ellipsItem.addActionListener(action ->shapeState.setShapeType(ShapeType.ELLIPSE_SHAPE));
         shapeMenu.add(squareItem);
         group.add(squareItem);

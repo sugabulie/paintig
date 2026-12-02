@@ -15,6 +15,7 @@ import org.example.view.MyPanel;
 import javax.swing.*;
 import java.awt.*;
 import java.awt.geom.Point2D;
+import org.example.controller.state.UndoMachine;
 
 public class Controller {
     private static Controller instance;
@@ -75,6 +76,7 @@ public class Controller {
         action= new ActionDraw(model);
     }
 
-    public void switchActionMove() {action=new ActionMove(model);
+    public void switchActionMove() {
+        action=new ActionMove(model);
     }
 }
