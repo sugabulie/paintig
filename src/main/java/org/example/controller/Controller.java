@@ -58,6 +58,7 @@ public class Controller {
     }
     public void mouseDragged(Point2D p){
         action.mouseDragged((Point) p);
+        panel.repaint();
     }
 
     public static void getInstance(){
