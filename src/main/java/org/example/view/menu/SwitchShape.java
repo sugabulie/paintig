@@ -1,6 +1,5 @@
 package org.example.view.menu;
 
-import lombok.AllArgsConstructor;
 import org.example.model.Factory.ShapeState;
 import org.example.model.Factory.ShapeType;
 

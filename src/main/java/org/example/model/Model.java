@@ -15,7 +15,6 @@ public class Model extends Observable {
     private MyShape drawableShape;
     @Setter
     private List<MyShape> shapeList;
-    private Model shape;
 
     public Model() {
         this.shapeList = new ArrayList<>();
@@ -32,9 +31,6 @@ public class Model extends Observable {
         shapeList.remove(shape);
         this.setChanged();
         this.notifyObservers();
-    }
-    public void setMyShape(MyShape myShape) {
-        this.drawableShape = myShape;
     }
 
     public void changeShape(Point2D x, Point2D y) {

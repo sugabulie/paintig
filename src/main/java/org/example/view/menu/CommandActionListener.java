@@ -10,10 +10,6 @@ public class CommandActionListener extends AbstractAction {
         putValue(COMMAND, appCommand);
     }
 
-    public CommandActionListener(String name, AppCommand appCommand) {
-        super(name);
-        putValue(COMMAND, appCommand);
-    }
 
     public CommandActionListener(String name, Icon icon, AppCommand appCommand) {
         super(name, icon);
