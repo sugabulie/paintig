@@ -1,5 +1,7 @@
 package org.example.controller.state;
 
+
+
 import org.example.controller.action.AppAction;
 
 import java.util.LinkedList;
@@ -19,7 +21,7 @@ public class StateEnableUndoEnableRedo extends UndoRedoState {
             redoActivityList.add(action);
             action.unexecute();
         }
-        if (undoActivityList.isEmpty()) {
+        if (undoActivityList.size() == 0) {
             return new StateDisableUndoEnableRedo(getUndoActivityList(), getRedoActivityList());
         } else return this;
     }
@@ -31,7 +33,12 @@ public class StateEnableUndoEnableRedo extends UndoRedoState {
         AppAction action = redoActivityList.pollLast();
         if (action != null) {
             undoActivityList.add(action);
-            action.execute();}
+            action.execute();
+        }
+        if (redoActivityList.size() == 0) {
+            return new StateEnableUndoDisableRedo(undoActivityList,redoActivityList);
+        }
         return this;
     }
 }
+

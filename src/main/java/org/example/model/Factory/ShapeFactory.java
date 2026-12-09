@@ -7,16 +7,18 @@ import org.example.model.fill.NoFill;
 
 import java.awt.*;
 
-
 public class ShapeFactory {
     private static ShapeFactory instance;
-    private final ShapeState defaultShape;
+    private  ShapeState defaultShape;
 
-    private ShapeFactory() {
-        defaultShape=ShapeState.getInstance();
+    public ShapeFactory() {
+        defaultShape = new ShapeState(ShapeType.RECTANGULAR_SHAPE, Color.RED, false);
+
+
     }
 
-    public static ShapeFactory getInstance() {
+
+    public static  ShapeFactory getInstance(){
         synchronized (ShapeFactory.class) {
             if (instance == null) {
                 instance = new ShapeFactory();
@@ -25,12 +27,16 @@ public class ShapeFactory {
         }
     }
 
-    public MyShape createShape(){
-        return defaultShape.getShapeType().createShape(defaultShape.isFill()?new Fill():new NoFill(),defaultShape.getColor());
+    public MyShape createShape(ShapeType shapeType, Color color, boolean isFill) {
+        FillBehavior fillBehavior = isFill ? new Fill() : new NoFill();
+        return shapeType.createShape(fillBehavior, color);
     }
 
+    public MyShape createShape(ShapeState shapeState) {
+        return createShape(shapeState.getShapeType(), shapeState.getColor(), shapeState.isFill());
+    }
 
     public MyShape createDefaultShape() {
-        return ShapeType.RECTANGULAR_SHAPE.createShape(new NoFill(),Color.BLUE);
+        return createShape(defaultShape);
     }
 }

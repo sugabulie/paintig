@@ -1,82 +1,100 @@
 package org.example.controller;
 
-import lombok.Getter;
-import org.example.controller.action.Action;
 import org.example.controller.action.ActionDraw;
 import org.example.controller.action.ActionMove;
-import org.example.model.Factory.ShapeFactory;
+import org.example.controller.action.AppAction;
+import org.example.controller.state.UndoMachine;
 import org.example.model.Model;
-import org.example.model.MyShape;
-import org.example.model.fill.NoFill;
+import org.example.model.Factory.ShapeState;
+import org.example.model.Factory.ShapeType;
 import org.example.view.MenuCreator;
 import org.example.view.MyFrame;
 import org.example.view.MyPanel;
 
 import javax.swing.*;
 import java.awt.*;
-import java.awt.geom.Point2D;
-import org.example.controller.state.UndoMachine;
 
 public class Controller {
+
     private static Controller instance;
-    @Getter
     private final Model model;
     private final MyFrame frame;
     private final MyPanel panel;
-    private Point2D firstPoint;
-    private Point2D secondPoint;
-    private ShapeFactory shapeFactory;
-    private Action action;
-    @Getter
-    private final JMenuBar jMenuBar;
-
-
-
+    private AppAction action;
+    private ShapeState shapeState;
+    private final UndoMachine undoMachine = new UndoMachine();
+    private final Action undoAction;
+    private final Action redoAction;
     private Controller() {
         model = new Model();
-        shapeFactory =ShapeFactory.getInstance();
-        MyShape shape = shapeFactory.createDefaultShape();
-        model.setDrawableShape(shape);
-        action = new ActionDraw (model);
-
-
         panel = new MyPanel(this);
-        MenuCreator menuCreator=MenuCreator.getInstance(this);
-        JMenuBar menuBar=menuCreator.createMenu();
-        JToolBar jToolBar=menuCreator.createToolBar(JToolBar.VERTICAL);
-        jMenuBar=menuCreator.createMenu();
         model.addObserver(panel);
-
-
         frame = new MyFrame();
-        frame.setPanel(panel);
-        frame.setJMenuBar(jMenuBar);
+        shapeState = new ShapeState(ShapeType.RECTANGULAR_SHAPE, Color.RED, true);
+        action = new ActionDraw(model, shapeState);
+
+        MenuCreator menuCreator = MenuCreator.getInstance();
+        menuCreator.setController(this);
+        menuCreator.setShapeState(shapeState);
+        JMenuBar menuBar = menuCreator.createMenu();
         frame.setJMenuBar(menuBar);
-        frame.add(jToolBar,BorderLayout.EAST);
-    }
-    public void mousePressed(Point2D p){
-        action.mousePressed((Point) p);
-    }
-    public void mouseDragged(Point2D p){
-        action.mouseDragged((Point) p);
+
+
+        JToolBar jToolBar = menuCreator.createToolBar(JToolBar.VERTICAL);
+        frame.add(jToolBar, BorderLayout.EAST);
+
+        undoAction = menuCreator.getUndoAction();
+        redoAction = menuCreator.getRedoAction();
+        updateUndoRedo();
+
+        frame.setPanel(panel);
+        panel.revalidate();
         panel.repaint();
     }
 
-    public static void getInstance(){
-        if (instance==null){
-            instance= new Controller();
+
+
+    public static synchronized Controller getInstance() {
+        if (instance == null) {
+            instance = new Controller();
+        }
+        return instance;
+    }
+    public void mousePressed(Point point) {
+        action.mousePressed(point);
+    }
+    public void mouseDragged(Point point) {
+        action.mouseDragged(point);
+    }
+    public void mouseReleased() {
+
+        AppAction completed = action.cloneAction();
+        if (completed != null) {
+            undoMachine.add(completed);
+            updateUndoRedo();
         }
     }
 
     public void draw(Graphics2D g2) {
         model.draw(g2);
     }
-
-    public void switchActionDraw(){
-        action= new ActionDraw(model);
+    public void switchActionDraw() {
+        action = new ActionDraw(model, shapeState);
     }
 
     public void switchActionMove() {
-        action=new ActionMove(model);
+        action = new ActionMove(model);
+    }
+    public void undo() {
+        undoMachine.executeUndo();
+        updateUndoRedo();
+    }
+    public void redo() {
+        undoMachine.executeRedo();
+        updateUndoRedo();
+    }
+    private void updateUndoRedo() {
+        undoAction.setEnabled(undoMachine.isEnableUndo());
+        redoAction.setEnabled(undoMachine.isEnableRedo());
     }
 }

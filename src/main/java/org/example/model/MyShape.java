@@ -14,32 +14,6 @@ public class MyShape {
     private final Color color;
     private RectangularShape shape;
     private FillBehavior fb;
-    private Point2D firstPoint;
-    private Point2D secondPoint;
-
-    public Point2D getFirstPoint() {
-        return firstPoint;
-    }
-
-    public void setFirstPoint(Point2D firstPoint) {
-        this.firstPoint = firstPoint;
-    }
-
-    public Point2D getSecondPoint() {
-        return secondPoint;
-    }
-
-    public void setSecondPoint(Point2D secondPoint) {
-        this.secondPoint = secondPoint;
-    }
-
-    public MyShape(Color color, FillBehavior fb, RectangularShape shape){
-        this.shape=shape;
-        this.color=color;
-        this.fb = fb;
-        this.fb.setShape(this.shape);
-        this.fb.setColor(this.color);
-    }
 
     public MyShape(RectangularShape shape) {
         this.shape = shape;
@@ -78,8 +52,6 @@ public class MyShape {
     }
 
     public void setFrame(Point2D x, Point2D y) {
-        this.firstPoint=x;
-        this.secondPoint=y;
         shape.setFrameFromDiagonal(x, y);
     }
 
@@ -91,17 +63,10 @@ public class MyShape {
         Rectangle2D frame = shape.getFrame();
         shape.setFrame(frame.getX() + dx, frame.getY() + dy,
                 frame.getWidth(), frame.getHeight());
-        Point fp = new Point((int) getFirstPoint().getX(), (int) getFirstPoint().getY());
-        Point sp = new Point((int) getSecondPoint().getX(), (int) getSecondPoint().getY());
-        fp.translate((int) dx, (int) dy);
-        sp.translate((int) dx, (int) dy);
-        setFirstPoint(fp);
-        setSecondPoint(sp);
     }
 
     void draw(Graphics2D g) {
         fb.draw(g);
 
     }
-
 }

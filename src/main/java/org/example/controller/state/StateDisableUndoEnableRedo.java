@@ -1,5 +1,7 @@
 package org.example.controller.state;
 
+
+
 import org.example.controller.action.AppAction;
 
 import java.util.LinkedList;
@@ -25,7 +27,7 @@ public class StateDisableUndoEnableRedo extends UndoRedoState{
             action.execute();
         }
 
-        if (!redoActivityList.isEmpty()) {
+        if (redoActivityList.size() > 0) {
             return new StateEnableUndoEnableRedo(getUndoActivityList(), getRedoActivityList());
         }
         else {

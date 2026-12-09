@@ -4,59 +4,57 @@ import org.example.model.Model;
 import org.example.model.MyShape;
 
 import java.awt.*;
-import java.awt.geom.Point2D;
 
-public class ActionMove extends Action {
+public class ActionMove implements AppAction {
     private final Model model;
     private MyShape movingShape;
     private Point lastPoint;
+    private double totalDx;
+    private double totalDy;
 
     public ActionMove(Model model) {
         this.model = model;
     }
 
-@Override
+    @Override
     public void mousePressed(Point point) {
-        findShape(point);
+        movingShape = model.findShape(point);
         lastPoint = point;
+        totalDx = 0;
+        totalDy = 0;
     }
-@Override
-    public void mouseDragged(Point point) {
 
+    @Override
+    public void mouseDragged(Point point) {
         if (movingShape != null && lastPoint != null) {
             double dx = point.getX() - lastPoint.getX();
             double dy = point.getY() - lastPoint.getY();
             model.moveShape(movingShape, dx, dy);
+            totalDx += dx;
+            totalDy += dy;
             lastPoint = point;
         }
     }
-    public void findShape(Point point) {
-        movingShape = null;
-        if (model.shapeList.isEmpty()) {
-            return;
-        }
-        for (int i = 0; i < model.shapeList.size(); i++){
-            MyShape shape = model.shapeList.get(i);
-            if (isCursorOnShape(shape, point)) {
-                movingShape=shape;
-            }
-        }
-    }
-    private boolean isCursorOnShape(MyShape shape, Point point) {
-        if (shape == null || point == null) {
-            return false;
-        }
 
-        boolean checkX = shape.getFirstPoint().getX() < point.x
-                && shape.getSecondPoint().getX() > point.x
-                ||
-                shape.getFirstPoint().getX() > point.x
-                        && shape.getSecondPoint().getX() < point.x;
-        boolean checkY = shape.getFirstPoint().getY() < point.y
-                && shape.getSecondPoint().getY() > point.y
-                ||
-                shape.getFirstPoint().getY() > point.y
-                        && shape.getSecondPoint().getY() < point.y;
-        return checkY && checkX;
+    @Override
+    public void execute() {
+        model.moveShape(movingShape, totalDx, totalDy);
+    }
+
+    @Override
+    public void unexecute() {
+        model.moveShape(movingShape, -totalDx, -totalDy);
+    }
+
+    @Override
+    public AppAction cloneAction() {
+        if (movingShape == null || (totalDx == 0 && totalDy == 0)) {
+            return null;
+        }
+        ActionMove copy = new ActionMove(model);
+        copy.movingShape = movingShape;
+        copy.totalDx = totalDx;
+        copy.totalDy = totalDy;
+        return copy;
     }
 }

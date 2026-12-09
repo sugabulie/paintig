@@ -6,7 +6,7 @@ import org.example.controller.Controller;
 import javax.swing.*;
 
 @AllArgsConstructor
-public class SwitchAction implements AppCommand {
+public class  SwitchAction implements AppCommand {
     public enum ActionType {
         DRAW, MOVE
     }

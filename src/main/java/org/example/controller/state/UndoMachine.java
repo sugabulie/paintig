@@ -1,5 +1,7 @@
 package org.example.controller.state;
 
+
+
 import org.example.controller.action.AppAction;
 
 import java.util.LinkedList;
@@ -22,17 +24,17 @@ public class UndoMachine {
     }
 
     public boolean isEnableUndo() {
-        return !undoRedoState.getUndoActivityList().isEmpty();
+        return undoRedoState.getUndoActivityList().size() > 0;
     }
 
 
     public boolean isEnableRedo() {
-        return !undoRedoState.getRedoActivityList().isEmpty();
+        return undoRedoState.getRedoActivityList().size() > 0;
     }
 
     public void add(AppAction action) {
         undoRedoState.clearHistory();
         undoRedoState.addAction(action);
-        undoRedoState = new StateEnableUndoDisableRedo(undoRedoState.getUndoActivityList(),undoRedoState.getRedoActivityList());
+        undoRedoState = new StateEnableUndoDisableRedo(undoRedoState.getUndoActivityList(), undoRedoState.getRedoActivityList());
     }
 }

@@ -3,6 +3,7 @@ package org.example.controller.state;
 import lombok.Getter;
 import org.example.controller.action.AppAction;
 
+
 import java.util.LinkedList;
 
 public abstract class UndoRedoState {
@@ -24,8 +25,9 @@ public abstract class UndoRedoState {
         redoActivityList.clear();
     }
     public  void addAction(AppAction action){
-        if(undoActivityList.size() != MAX_UNDO){
-            undoActivityList.add(action);
+        if(undoActivityList.size() == MAX_UNDO){
+            undoActivityList.removeFirst();
         }
+        undoActivityList.add(action);
     }
 }

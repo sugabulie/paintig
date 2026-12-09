@@ -4,16 +4,17 @@ import lombok.AllArgsConstructor;
 import org.example.model.Factory.ShapeState;
 
 import javax.swing.*;
+
 @AllArgsConstructor
-public class SwitchFill implements AppCommand {
-    private boolean fill;
+public class SwitchFill implements  AppCommand{
+    private  boolean fill;
     private ShapeState shapeState;
 
     private JRadioButtonMenuItem fillButton;
     private JRadioButtonMenuItem noFillButton;
 
     @Override
-    public void execute() {
+    public void execute(){
         shapeState.setFill(fill);
         fillButton.setSelected(fill);
         noFillButton.setSelected(!fill);
